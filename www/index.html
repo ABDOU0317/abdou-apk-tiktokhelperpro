@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">L
+    <title>TikTok Video Helper & Ideas Pro</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
+        body { background: #0f172a; color: #f8fafc; padding: 20px; display: flex; justify-content: center; }
+        .container { width: 100%; max-width: 480px; background: #1e293b; border-radius: 20px; padding: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.3); }
+        h1 { font-size: 22px; text-align: center; margin-bottom: 20px; color: #38bdf8; }
+        .card { background: #334155; padding: 15px; border-radius: 12px; margin-bottom: 15px; }
+        .card h3 { font-size: 16px; margin-bottom: 8px; color: #cbd5e1; }
+        textarea, input { width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #475569; background: #0f172a; color: #fff; margin-bottom: 10px; font-size: 14px; }
+        button { width: 100%; background: #0ea5e9; color: white; border: none; padding: 12px; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 16px; transition: 0.2s; }
+        button:hover { background: #0284c7; }
+        .result { margin-top: 10px; padding: 10px; background: #0f172a; border-radius: 8px; font-size: 13px; color: #38bdf8; white-space: pre-wrap; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 مساعد تيك توك الاحترافي</h1>
+        
+        <div class="card">
+            <h3>💡 مولد أفكار الفيديوهات (Hooks & Ideas)</h3>
+            <input type="text" id="niche" placeholder="اكتب النيش (مثلاً: أنيمي، تطوير ذات، رعب)...">
+            <button onclick="generateIdea()">ولد فكرة فيرال</button>
+            <div class="result" id="ideaResult">اضغط للتوجه أوتوماتيكياً...</div>
+        </div>
+
+        <div class="card">
+            <h3>🎬 كاتب السيناريو السريع (Script)</h3>
+            <textarea id="topic" rows="3" placeholder="موضوع الفيديو باختصار..."></textarea>
+            <button onclick="generateScript()">اكتب السيناريو (30 ثانية)</button>
+            <div class="result" id="scriptResult">السيناريو سيظهر هنا...</div>
+        </div>
+    </div>
+
+    <script>
+        function generateIdea() {
+            const niche = document.getElementById('niche').value || 'عام';
+            const hooks = [
+                `سر خطير في عالم الـ ${niche} لا يخبرك به أحد! 🤫`,
+                `كيف تغيرت حياتي تماماً بفضل الـ ${niche} في 7 أيام؟ 🤯`,
+                `أفضل 3 أسرار خفية في الـ ${niche} لم تلاحظها من قبل! 🔥`
+            ];
+            const randomHook = hooks[Math.floor(Math.random() * hooks.length)];
+            document.getElementById('ideaResult').innerText = "الفكرة المقترحة:\n" + randomHook;
+        }
+
+        function generateScript() {
+            const topic = document.getElementById('topic.value') || 'هذا الموضوع';
+            document.getElementById('scriptResult').innerText = "0-3 ثواني (Hook): هل كنت تعلم هذه الحقيقة الصادمة؟\n3-20 ثانية: تفاصيل سريعة ومثير للفضول.\n20-30 ثانية (CTA): تابع الحساب للمزيد!";
+        }
+    </script>
+</body>
+</html>
